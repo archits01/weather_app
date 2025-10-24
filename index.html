@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Logo and Units -->
+    <div class="top-section">
+      <div class="logo">
+        <img src="./assets/images/logo.svg" alt="Weather Now" class="logo-icon">
+      </div>
+      <div class="units-container">
+        <button class="units-btn" id="units-btn">
+          <img src="./assets/images/icon-units.svg" alt="Units" class="units-icon">
+  Units
+          <img src="./assets/images/icon-dropdown.svg" alt="Dropdown" class="dropdown-icon">
+        </button>
+        <div class="units-dropdown" id="units-dropdown">
+          <div class="units-section">
+            <h4>Temperature</h4>
+            <button class="unit-option" data-unit="metric" data-type="temp">Celsius (°C)</button>
+            <button class="unit-option" data-unit="imperial" data-type="temp">Fahrenheit (°F)</button>
+          </div>
+          <div class="units-section">
+            <h4>Wind Speed</h4>
+            <button class="unit-option" data-unit="metric" data-type="wind">km/h</button>
+            <button class="unit-option" data-unit="imperial" data-type="wind">mph</button>
+          </div>
+          <div class="units-section">
+            <h4>Precipitation</h4>
+            <button class="unit-option" data-unit="metric" data-type="precip">Millimeters (mm)</button>
+            <button class="unit-option" data-unit="imperial" data-type="precip">Inches (in)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Search Section -->
+    <section class="search-section">
+      <h1 class="search-title">How's the sky looking today?</h1>
+      <div class="search-container">
+        <div class="search-input-container">
+          <img src="./assets/images/icon-search.svg" alt="Search" class="search-icon">
+          <input type="text" id="search-input" placeholder="Search for a city, e.g., New York" class="search-input">
+        </div>
+        <button class="search-btn" id="search-btn">Search</button>
+      </div>
+      <!-- Search in Progress Indicator -->
+      <div class="search-progress" id="search-progress">
+        <div class="search-progress-dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <span>Search in progress</span>
+      </div>
+    </section>
+
+    <!-- Main Content Layout -->
+    <div class="main-layout">
+      <!-- Left Column -->
+      <div class="left-column">
+        <!-- Today's Weather Card -->
+        <section class="today-section">
+          <div class="today-card">
+            <img src="./assets/images/bg-today-large.svg" alt="Weather card background" class="today-background-svg">
+            <div class="today-content">
+              <div class="today-location">
+                <h2 class="city-name" id="city-name">Berlin, Germany</h2>
+                <p class="current-date" id="current-date">Tuesday, Aug 5, 2025</p>
+              </div>
+              <div class="today-weather">
+                <div class="weather-icon-container">
+                  <img src="./assets/images/icon-sunny.webp" alt="Weather" class="weather-icon" id="weather-icon">
+                </div>
+                <div class="temperature-container">
+                  <span class="temperature" id="temperature">20</span>
+                  <span class="temperature-unit" id="temperature-unit">°C</span>
+                </div>
+              </div>
+            </div>
+            <!-- Loading State -->
+            <div class="loading" id="loading">
+              <div class="loading-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+              </div>
+              <p>Loading...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weather Details Grid -->
+        <section class="details-section">
+          <div class="details-grid">
+            <div class="detail-card">
+              <div class="detail-content">
+                <h3>Feels like</h3>
+                <p class="detail-value" id="feels-like">18°</p>
+              </div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-content">
+                <h3>Humidity</h3>
+                <p class="detail-value" id="humidity">46%</p>
+              </div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-content">
+                <h3>Wind</h3>
+                <p class="detail-value" id="wind">14 km/h</p>
+              </div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-content">
+                <h3>Precipitation</h3>
+                <p class="detail-value" id="precipitation">0 mm</p>
+              </div>
+            </div>
+          </div>
+          <!-- Loading State for Details - Empty Cards -->
+          <div class="loading-details" id="loading-details">
+            <div class="details-grid">
+              <div class="detail-card loading-placeholder">
+                <div class="detail-content">
+                  <h3>Feels like</h3>
+                  <p class="detail-value">—</p>
+                </div>
+              </div>
+              <div class="detail-card loading-placeholder">
+                <div class="detail-content">
+                  <h3>Humidity</h3>
+                  <p class="detail-value">—</p>
+                </div>
+              </div>
+              <div class="detail-card loading-placeholder">
+                <div class="detail-content">
+                  <h3>Wind</h3>
+                  <p class="detail-value">—</p>
+                </div>
+              </div>
+              <div class="detail-card loading-placeholder">
+                <div class="detail-content">
+                  <h3>Precipitation</h3>
+                  <p class="detail-value">—</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Daily Forecast -->
+        <section class="daily-section">
+          <h2 class="section-title">Daily forecast</h2>
+          <div class="daily-forecast" id="daily-forecast">
+            <!-- Daily forecast cards will be added by JavaScript -->
+          </div>
+          <!-- Loading State for Daily Forecast - Empty Cards -->
+          <div class="loading-daily" id="loading-daily">
+            <div class="daily-forecast">
+              <div class="daily-card loading-placeholder">
+                <div class="daily-content">
+                  <p class="daily-day">Mon</p>
+                  <div class="daily-icon-container">
+                    <div class="daily-icon-placeholder"></div>
+                  </div>
+                  <div class="daily-temps">
+                    <span class="daily-temp-max">—</span>
+                    <span class="daily-temp-min">—</span>
+                  </div>
+                </div>
+              </div>
+              <div class="daily-card loading-placeholder">
+                <div class="daily-content">
+                  <p class="daily-day">Tue</p>
+                  <div class="daily-icon-container">
+                    <div class="daily-icon-placeholder"></div>
+                  </div>
+                  <div class="daily-temps">
+                    <span class="daily-temp-max">—</span>
+                    <span class="daily-temp-min">—</span>
+                  </div>
+                </div>
+              </div>
+              <div class="daily-card loading-placeholder">
+                <div class="daily-content">
+                  <p class="daily-day">Wed</p>
+                  <div class="daily-icon-container">
+                    <div class="daily-icon-placeholder"></div>
+                  </div>
+                  <div class="daily-temps">
+                    <span class="daily-temp-max">—</span>
+                    <span class="daily-temp-min">—</span>
+                  </div>
+                </div>
+              </div>
+              <div class="daily-card loading-placeholder">
+                <div class="daily-content">
+                  <p class="daily-day">Thu</p>
+                  <div class="daily-icon-container">
+                    <div class="daily-icon-placeholder"></div>
+                  </div>
+                  <div class="daily-temps">
+                    <span class="daily-temp-max">—</span>
+                    <span class="daily-temp-min">—</span>
+                  </div>
+                </div>
+              </div>
+              <div class="daily-card loading-placeholder">
+                <div class="daily-content">
+                  <p class="daily-day">Fri</p>
+                  <div class="daily-icon-container">
+                    <div class="daily-icon-placeholder"></div>
+                  </div>
+                  <div class="daily-temps">
+                    <span class="daily-temp-max">—</span>
+                    <span class="daily-temp-min">—</span>
+                  </div>
+                </div>
+              </div>
+              <div class="daily-card loading-placeholder">
+                <div class="daily-content">
+                  <p class="daily-day">Sat</p>
+                  <div class="daily-icon-container">
+                    <div class="daily-icon-placeholder"></div>
+                  </div>
+                  <div class="daily-temps">
+                    <span class="daily-temp-max">—</span>
+                    <span class="daily-temp-min">—</span>
+                  </div>
+                </div>
+              </div>
+              <div class="daily-card loading-placeholder">
+                <div class="daily-content">
+                  <p class="daily-day">Sun</p>
+                  <div class="daily-icon-container">
+                    <div class="daily-icon-placeholder"></div>
+                  </div>
+                  <div class="daily-temps">
+                    <span class="daily-temp-max">—</span>
+                    <span class="daily-temp-min">—</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column - Hourly Forecast -->
+      <div class="right-column">
+        <section class="hourly-section">
+          <div class="hourly-header">
+            <h2 class="section-title">Hourly forecast</h2>
+            <div class="day-selector">
+              <select id="day-selector" class="day-dropdown">
+                <option value="0">Today</option>
+                <option value="1">Tomorrow</option>
+                <option value="2">Wednesday</option>
+                <option value="3">Thursday</option>
+                <option value="4">Friday</option>
+                <option value="5">Saturday</option>
+                <option value="6">Sunday</option>
+              </select>
+            </div>
+          </div>
+          <div class="hourly-forecast" id="hourly-forecast">
+            <!-- Hourly forecast items will be added by JavaScript -->
+          </div>
+          <!-- Loading State for Hourly Forecast - Empty Cards -->
+          <div class="loading-hourly" id="loading-hourly">
+            <div class="hourly-forecast">
+              <div class="hourly-item loading-placeholder">
+                <div class="hourly-time">12:00</div>
+                <div class="hourly-icon-container">
+                  <div class="hourly-icon-placeholder"></div>
+                </div>
+                <div class="hourly-temp">—</div>
+              </div>
+              <div class="hourly-item loading-placeholder">
+                <div class="hourly-time">13:00</div>
+                <div class="hourly-icon-container">
+                  <div class="hourly-icon-placeholder"></div>
+                </div>
+                <div class="hourly-temp">—</div>
+              </div>
+              <div class="hourly-item loading-placeholder">
+                <div class="hourly-time">14:00</div>
+                <div class="hourly-icon-container">
+                  <div class="hourly-icon-placeholder"></div>
+                </div>
+                <div class="hourly-temp">—</div>
+              </div>
+              <div class="hourly-item loading-placeholder">
+                <div class="hourly-time">15:00</div>
+                <div class="hourly-icon-container">
+                  <div class="hourly-icon-placeholder"></div>
+                </div>
+                <div class="hourly-temp">—</div>
+              </div>
+              <div class="hourly-item loading-placeholder">
+                <div class="hourly-time">16:00</div>
+                <div class="hourly-icon-container">
+                  <div class="hourly-icon-placeholder"></div>
+                </div>
+                <div class="hourly-temp">—</div>
+              </div>
+              <div class="hourly-item loading-placeholder">
+                <div class="hourly-time">17:00</div>
+                <div class="hourly-icon-container">
+                  <div class="hourly-icon-placeholder"></div>
+                </div>
+                <div class="hourly-temp">—</div>
+              </div>
+              <div class="hourly-item loading-placeholder">
+                <div class="hourly-time">18:00</div>
+                <div class="hourly-icon-container">
+                  <div class="hourly-icon-placeholder"></div>
+                </div>
+                <div class="hourly-temp">—</div>
+              </div>
+              <div class="hourly-item loading-placeholder">
+                <div class="hourly-time">19:00</div>
+                <div class="hourly-icon-container">
+                  <div class="hourly-icon-placeholder"></div>
+                </div>
+                <div class="hourly-temp">—</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- Error Message -->
+  <div class="error" id="error">
+    <img src="./assets/images/icon-error.svg" alt="Error" class="error-icon">
+    <p>Couldn't get weather data. Please try again.</p>
+    <button class="retry-btn" id="retry-btn">
+      <img src="./assets/images/icon-retry.svg" alt="Retry" class="retry-icon">
+      Retry
+    </button>
+  </div>
+
+  <!-- No Results Message -->
+  <div class="no-results" id="no-results">
+    <p>No search result found!</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
